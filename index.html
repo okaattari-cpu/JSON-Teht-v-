@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 
@@ -5,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>JSON-datan käsittelyä</title>
+    <title>Digitekniikat - Etusivu</title>
 
-    <!-- Oma CSS-tiedosto -->
+    <!-- Oma CSS-tyylitiedosto -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,115 +16,127 @@
 
     <!-- Navigaatio -->
     <nav class="navbar">
+        <div class="container nav-container">
 
-        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">Digitekniikat</a>
 
-            <a class="navbar-brand" href="index.html">
-                JSON-sivusto
-            </a>
-
-            <!-- Mobiilinavigaation painike -->
-            <button class="nav-toggle" id="navToggle" type="button" aria-label="Avaa navigaatio" aria-expanded="false"
-                aria-controls="navLinks">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
+            <button class="nav-toggle" id="navToggle" aria-label="Avaa navigaatio">
+                ☰
             </button>
 
-            <!-- Navigaatiolinkit -->
             <ul class="nav-links" id="navLinks">
-
-                <li>
-                    <a href="#esittely">Etusivu</a>
-                </li>
-
-                <li>
-                    <a href="#opintojakso">Opintojakso</a>
-                </li>
-
-                <li>
-                    <a href="#sisalto">Sisältö</a>
-                </li>
-
-                <li>
-                    <a href="#tekniikat">Tekniikat</a>
-                </li>
-
-                <li>
-                    <a href="toteutus.html">Toteutus</a>
-                </li>
-                <li>
-                    <a href="poke.html">Pokémon-haku</a>
-                </li>
+                <li><a href="index.html">Etusivu</a></li>
+                <li><a href="#opintojakso">Opintojakso</a></li>
+                <li><a href="#sisalto">Sisältö</a></li>
+                <li><a href="#tekniikat">Tekniikat</a></li>
+                <li><a href="toteutus.html">Toteutus</a></li>
+                <li><a href="poke.html">Pokémon-haku</a></li>
             </ul>
 
         </div>
-
     </nav>
 
 
-    <!-- JSON-datan sisältö -->
-    <main id="sisaltoalue">
+    <!-- Sivun otsikko -->
+    <header class="hero">
+        <div class="container">
 
-        <div class="loading">
-            <p>Ladataan sivuston tietoja...</p>
+            <h1 id="otsikko">Ladataan...</h1>
+
+            <p id="kuvaus"></p>
+
         </div>
+    </header>
+
+
+    <!-- Sivun pääsisältö -->
+    <main class="container">
+
+        <!-- Opintojakson tiedot -->
+        <section id="opintojakso" class="section">
+
+            <h2>Opintojakso</h2>
+
+            <div id="opintojaksonTiedot" class="card">
+                <p class="loading">Ladataan opintojakson tietoja...</p>
+            </div>
+
+        </section>
+
+
+        <!-- Opintojakson sisältö -->
+        <section id="sisalto" class="section section-light">
+
+            <h2>Opintojakson sisältö</h2>
+
+            <ul id="sisaltoLista" class="content-list"></ul>
+
+        </section>
+
+
+        <!-- Käytetyt tekniikat -->
+        <section id="tekniikat" class="section">
+
+            <h2>Käytetyt tekniikat</h2>
+
+            <div id="tekniikkaKortit" class="card-grid"></div>
+
+        </section>
+
+
+        <!-- Helsingin sää -->
+        <section id="saa" class="section section-light">
+
+            <h2>Helsingin sää</h2>
+
+            <div id="saaTiedot" class="card">
+                <p class="loading">Haetaan säätietoja...</p>
+            </div>
+
+        </section>
 
     </main>
 
 
-    <!-- Sivun alatunniste -->
+    <!-- Alatunniste -->
     <footer>
 
-        <p>Digitekniikat | JSON-datan käsittelyä</p>
+        <div class="container">
+
+            <p>Digitekniikat - Haaga-Helia</p>
+
+        </div>
 
     </footer>
 
 
-    <!-- JavaScript: navigaatio -->
+    <!-- JavaScript -->
     <script>
 
-        // Haetaan navigaation painike ja linkkilista
+        // =====================================
+        // MOBIILINAVIGAATIO
+        // =====================================
+
         const navToggle = document.getElementById("navToggle");
         const navLinks = document.getElementById("navLinks");
 
-        // Avataan ja suljetaan mobiilinavigaatio
-        navToggle.addEventListener("click", () => {
+        navToggle.addEventListener("click", function () {
 
-            const isOpen = navLinks.classList.toggle("active");
-
-            navToggle.setAttribute("aria-expanded", isOpen);
+            navLinks.classList.toggle("active");
 
         });
 
-        // Suljetaan navigaatio linkkiä painettaessa
-        navLinks.querySelectorAll("a").forEach(link => {
 
-            link.addEventListener("click", () => {
+        // =====================================
+        // JSON-DATAN HAKEMINEN
+        // =====================================
 
-                navLinks.classList.remove("active");
-                navToggle.setAttribute("aria-expanded", "false");
-
-            });
-
-        });
-
-    </script>
-
-
-    <!-- JavaScript: JSON-datan hakeminen -->
-    <script>
-
-        // Haetaan JSON-tiedosto
-        fetch('data.json')
+        fetch("data.json")
 
             .then(response => {
 
-                // Tarkistetaan onnistuiko tiedoston hakeminen
                 if (!response.ok) {
-                    throw new Error("JSON-tiedoston lataaminen epäonnistui.");
+                    throw new Error("Tietojen hakeminen epäonnistui.");
                 }
 
                 return response.json();
@@ -132,110 +145,128 @@
 
             .then(data => {
 
-                // Haetaan HTML-elementti
-                const sisaltoalue = document.getElementById("sisaltoalue");
+                // Sivun otsikko ja kuvaus
+                document.getElementById("otsikko").textContent = data.otsikko;
 
-                // Rakennetaan sivun sisältö JSON-datan perusteella
-                sisaltoalue.innerHTML = `
-
-                    <!-- Etusivu ja esittely -->
-                    <section class="hero" id="esittely">
-
-                        <div class="container">
-
-                            <h1>${data.otsikko}</h1>
-
-                            <p>${data.kuvaus}</p>
-
-                            <img src="${data.kuva}"
-                                 alt="Digitekniikat-opintojakson kuva">
-
-                        </div>
-
-                    </section>
+                document.getElementById("kuvaus").textContent = data.kuvaus;
 
 
-                    <!-- Opintojakson tiedot -->
-                    <section id="opintojakso">
+                // Opintojakson tiedot
+                document.getElementById("opintojaksonTiedot").innerHTML = `
 
-                        <div class="container">
+                    <h3>${data.opintojakso.nimi}</h3>
 
-                            <h2>Opintojakson tiedot</h2>
+                    <p><strong>Tunnus:</strong> ${data.opintojakso.tunnus}</p>
 
-                            <div class="card">
+                    <p><strong>Opintopisteet:</strong> ${data.opintojakso.opintopisteet} op</p>
 
-                                <h3>${data.opintojakso.nimi}</h3>
-
-                                <p>
-                                    <strong>Tunnus:</strong>
-                                    ${data.opintojakso.tunnus}
-                                </p>
-
-                                <p>
-                                    <strong>Opintopisteet:</strong>
-                                    ${data.opintojakso.opintopisteet} op
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </section>
+                `;
 
 
-                    <!-- Opintojakson sisältö -->
-                    <section class="section-light" id="sisalto">
+                // Opintojakson sisältö
+                const sisaltoLista = document.getElementById("sisaltoLista");
 
-                        <div class="container">
+                data.opintojakso.sisalto.forEach(asia => {
 
-                            <h2>Opintojakson sisältö</h2>
+                    const li = document.createElement("li");
 
-                            <ul class="content-list">
+                    li.textContent = asia;
 
-                                ${data.opintojakso.sisalto.map(asia => `
-                                    <li>${asia}</li>
-                                `).join('')}
+                    sisaltoLista.appendChild(li);
 
-                            </ul>
-
-                        </div>
-
-                    </section>
+                });
 
 
-                    <!-- Käsiteltävät tekniikat -->
-                    <section id="tekniikat">
+                // Tekniikoiden kortit
+                const tekniikkaKortit = document.getElementById("tekniikkaKortit");
 
-                        <div class="container">
+                data.tekniikat.forEach(tekniikka => {
 
-                            <h2>Käsiteltävät tekniikat</h2>
+                    const kortti = document.createElement("div");
 
-                            <div class="card-grid">
+                    kortti.className = "card";
 
-                                ${data.tekniikat.map(tekniikka => `
+                    kortti.innerHTML = `
 
-                                    <div class="card technique-card">
+                        <h3>${tekniikka.aihe}</h3>
 
-                                        <h3>${tekniikka.aihe}</h3>
+                        <a href="${tekniikka.linkki}" target="_blank" rel="noopener noreferrer">
+                            Tutustu tekniikkaan
+                        </a>
 
-                                        <a href="${tekniikka.linkki}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="button">
+                    `;
 
-                                            Tutustu
+                    tekniikkaKortit.appendChild(kortti);
 
-                                        </a>
+                });
 
-                                    </div>
+            })
 
-                                `).join('')}
+            .catch(error => {
 
-                            </div>
+                console.error(error);
 
-                        </div>
+                document.getElementById("otsikko").textContent =
+                    "Virhe tietojen lataamisessa.";
 
-                    </section>
+            });
+
+
+
+        // =====================================
+        // HELSINGIN SÄÄ - OPENWEATHER API
+        // =====================================
+
+        // OpenWeather API:n URL-osoite
+        const URL = "https://api.openweathermap.org/data/2.5/weather?id=658225&appid=665ecd56dfc08dbb50feb8b8f5034e28&lang=fi&units=metric";
+
+
+        // Haetaan Helsingin säätiedot
+        fetch(URL)
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Säätietojen hakeminen epäonnistui.");
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                // Haetaan tarvittavat säätiedot
+                const saa = data.weather[0].description;
+
+                const lampotila = data.main.temp;
+
+                const tuuli = data.wind.speed;
+
+                const kuva = data.weather[0].icon;
+
+
+                // Näytetään säätiedot sivulla
+                document.getElementById("saaTiedot").innerHTML = `
+
+                    <div class="text-center">
+
+                        <h3>Helsinki</h3>
+
+                        <img
+                            src="https://openweathermap.org/img/wn/${kuva}@2x.png"
+                            alt="${saa}"
+                            width="100"
+                            height="100"
+                        >
+
+                        <p><strong>Sää:</strong> ${saa}</p>
+
+                        <p><strong>Lämpötila:</strong> ${lampotila.toFixed(1)} °C</p>
+
+                        <p><strong>Tuuli:</strong> ${tuuli} m/s</p>
+
+                    </div>
 
                 `;
 
@@ -243,28 +274,14 @@
 
             .catch(error => {
 
-                // Näytetään virheilmoitus ongelmatilanteessa
-                document.getElementById("sisaltoalue").innerHTML = `
-
-                    <div class="container error-message">
-
-                        <h2>Tietojen lataaminen epäonnistui</h2>
-
-                        <p>
-                            Tarkista, että data.json löytyy samasta kansiosta
-                            index.html-tiedoston kanssa.
-                        </p>
-
-                    </div>
-
-                `;
-
                 console.error(error);
+
+                document.getElementById("saaTiedot").innerHTML =
+                    "<p>Säätietojen lataaminen epäonnistui.</p>";
 
             });
 
     </script>
 
 </body>
-
 </html>
