@@ -11,7 +11,7 @@
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Oma CSS-tiedosto -->
+    <!-- Oma CSS-tyylitiedosto -->
     <link rel="stylesheet" href="poke.css">
 </head>
 
@@ -19,28 +19,19 @@
 
     <!-- Navigaatio -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
         <div class="container">
 
-            <a class="navbar-brand" href="index.html">
-                JSON-sivusto
-            </a>
+            <a class="navbar-brand" href="index.html">Digitekniikat</a>
 
-            <!-- Mobiilinavigaation painike -->
             <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav"
-                aria-controls="navbarNav"
-                aria-expanded="false"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false"
                 aria-label="Avaa navigaatio">
 
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
-            <!-- Navigaatiolinkit -->
             <div class="collapse navbar-collapse" id="navbarNav">
-
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
@@ -56,26 +47,23 @@
                     </li>
 
                 </ul>
-
             </div>
-
         </div>
-
     </nav>
 
 
-    <!-- Pokémon-haku -->
+    <!-- Sivun pääsisältö -->
     <main class="container poke-container">
 
-        <header class="text-center mb-4">
+        <div class="text-center">
 
             <h1>Pokémon-haku</h1>
 
             <p class="lead">
-                Etsi Pokémon kirjoittamalla sen nimi tai Pokédex-numero.
+                Hae haluamasi Pokémon nimen tai numeron perusteella!
             </p>
 
-        </header>
+        </div>
 
 
         <!-- Hakukenttä -->
@@ -83,14 +71,16 @@
 
             <form id="pokeForm">
 
-                <div class="input-group mb-3">
+                <div class="input-group">
 
-                    <input type="text"
+                    <input
+                        type="text"
                         id="pokeInput"
                         class="form-control"
-                        placeholder="Esim. Eevee"
+                        placeholder="Kirjoita Pokémonin nimi..."
                         value="eevee"
-                        required>
+                        required
+                    >
 
                     <button class="btn btn-primary" type="submit">
                         Hae Pokémon
@@ -103,41 +93,43 @@
         </section>
 
 
-        <!-- Pokémonin tiedot ja kuva -->
-        <section id="pokeResult" class="text-center">
+        <!-- Pokémonin hakutulokset -->
+        <section id="pokeResult" class="poke-card text-center">
 
-            <div class="card poke-card">
+            <h2 id="pokeName">Eevee</h2>
 
-                <div class="card-body">
+            <img
+                id="pokeImage"
+                class="poke-image"
+                src=""
+                alt="Pokémonin kuva"
+            >
 
-                    <h2 id="pokeName">Eevee</h2>
+            <p id="pokeNumber" class="mt-2"></p>
 
-                    <img id="pokeImage"
-                        src=""
-                        alt="Pokémonin kuva"
-                        class="poke-image">
+            <div id="pokeTypes"></div>
 
-                    <p id="pokeNumber" class="mt-3"></p>
 
-                    <div id="pokeTypes"></div>
+            <!-- Käännä-painike lisätään tähän haun jälkeen -->
+            <div id="pokeActions" class="mt-3"></div>
 
-                </div>
 
-            </div>
+            <!-- Pokémonin lisäominaisuudet -->
+            <div id="pokeDetails" class="mt-3"></div>
+
+
+            <!-- Virheilmoitukset -->
+            <p id="pokeMessage" class="mt-3"></p>
 
         </section>
-
-
-        <!-- Virheilmoitukset ja lataustiedot -->
-        <p id="pokeMessage" class="text-center mt-3"></p>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- Alatunniste -->
     <footer class="text-center">
 
-        <p>Digitekniikat | Pokémon-haku</p>
+        <p>Digitekniikat - Haaga-Helia</p>
 
     </footer>
 
@@ -146,16 +138,15 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <!-- Pokémon-haku JavaScriptillä -->
+    <!-- Oma JavaScript -->
     <script>
 
-        // Haetaan lomake ja sen syöttökenttä
-        const pokeForm = document.getElementById("pokeForm");
-        const pokeInput = document.getElementById("pokeInput");
+        // Tallennetaan viimeksi haettu Pokémon
+        let nykyinenPokemon = null;
 
 
-        // Kutsutaan pokekuva-funktiota lomaketta lähetettäessä
-        pokeForm.addEventListener("submit", function(event) {
+        // Hakulomakkeen toiminta
+        document.getElementById("pokeForm").addEventListener("submit", function(event) {
 
             event.preventDefault();
 
@@ -164,33 +155,26 @@
         });
 
 
-        // Haetaan Pokémon PokéAPI-rajapinnasta
+        // Haetaan Pokémon PokéAPI:sta
         function pokekuva() {
 
-            // Luetaan hakukentän sisältö
-            const pokemon = pokeInput.value.trim().toLowerCase();
+            const pokemon = document.getElementById("pokeInput").value
+                .trim()
+                .toLowerCase();
 
-            const pokeMessage = document.getElementById("pokeMessage");
-
-            // Tarkistetaan, ettei hakukenttä ole tyhjä
             if (!pokemon) {
-                pokeMessage.textContent = "Kirjoita Pokémonin nimi tai numero.";
                 return;
             }
 
-            // Näytetään latausviesti
-            pokeMessage.textContent = "Haetaan Pokémonia...";
+            // Tyhjennetään vanhat tiedot haun ajaksi
+            document.getElementById("pokeMessage").textContent = "";
+            document.getElementById("pokeActions").innerHTML = "";
+            document.getElementById("pokeDetails").innerHTML = "";
 
-            // Rakennetaan API-osoite
-            const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(pokemon)}`;
-
-
-            // Haetaan Pokémonin tiedot
-            fetch(url)
+            fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(pokemon)}`)
 
                 .then(response => {
 
-                    // Tarkistetaan onnistuiko haku
                     if (!response.ok) {
                         throw new Error("Pokémonia ei löytynyt.");
                     }
@@ -201,56 +185,126 @@
 
                 .then(data => {
 
-                    // Haetaan Pokémonin kuva
-                    const kuva = data.sprites.other["official-artwork"].front_default
+                    // Tallennetaan Pokémonin tiedot
+                    nykyinenPokemon = data;
+
+                    // Haetaan Pokémonin etupuolen kuva
+                    const kuva = data.sprites.other?.["official-artwork"]?.front_default
                         || data.sprites.front_default;
 
-                    // Päivitetään Pokémonin nimi
-                    document.getElementById("pokeName").textContent =
-                        data.name.charAt(0).toUpperCase() + data.name.slice(1);
+                    // Näytetään Pokémonin nimi
+                    document.getElementById("pokeName").textContent = data.name;
 
-                    // Päivitetään Pokémonin numero
+                    // Näytetään Pokémonin numero
                     document.getElementById("pokeNumber").textContent =
-                        "Pokédex numero: #" + data.id;
+                        "Numero: " + data.id;
 
-                    // Asetetaan Pokémonin kuva
-                    const pokeImage = document.getElementById("pokeImage");
-
-                    pokeImage.src = kuva;
-                    pokeImage.alt = data.name;
+                    // Näytetään Pokémonin kuva
+                    document.getElementById("pokeImage").src = kuva;
+                    document.getElementById("pokeImage").alt = data.name;
 
                     // Näytetään Pokémonin tyypit
                     document.getElementById("pokeTypes").innerHTML =
-                        data.types.map(type => `
-                            <span class="badge bg-primary poke-type">
-                                ${type.type.name}
-                            </span>
-                        `).join("");
+                        data.types.map(type =>
+                            `<span class="badge bg-primary poke-type">${type.type.name}</span>`
+                        ).join("");
 
-                    // Tyhjennetään mahdollinen virheilmoitus
-                    pokeMessage.textContent = "";
+
+                    // Luodaan Käännä-painike onnistuneen haun jälkeen
+                    document.getElementById("pokeActions").innerHTML = `
+                        <button class="btn btn-warning" onclick="kaannaPokemon()">
+                            Käännä
+                        </button>
+                    `;
 
                 })
 
                 .catch(error => {
 
-                    // Näytetään virheilmoitus
-                    pokeMessage.textContent =
-                        "Pokémonia ei löytynyt. Tarkista kirjoitusasu.";
-
-                    // Tyhjennetään vanha kuva
-                    document.getElementById("pokeImage").src = "";
-
-                    document.getElementById("pokeName").textContent =
-                        "Ei hakutuloksia";
-
-                    document.getElementById("pokeNumber").textContent = "";
-
-                    document.getElementById("pokeTypes").innerHTML = "";
-
                     console.error(error);
 
+                    // Näytetään virheilmoitus
+                    document.getElementById("pokeMessage").textContent =
+                        "Pokémonia ei löytynyt. Tarkista kirjoitusasu.";
+
+                    // Tyhjennetään vanhat tiedot
+                    document.getElementById("pokeName").textContent = "";
+                    document.getElementById("pokeNumber").textContent = "";
+                    document.getElementById("pokeImage").src = "";
+                    document.getElementById("pokeTypes").innerHTML = "";
+                    document.getElementById("pokeActions").innerHTML = "";
+                    document.getElementById("pokeDetails").innerHTML = "";
+
+                    nykyinenPokemon = null;
+
                 });
+
+        }
+
+
+        // Käännetään Pokémon selin
+        function kaannaPokemon() {
+
+            if (!nykyinenPokemon) {
+                return;
+            }
+
+            // Haetaan Pokémonin takakuva
+            const takakuva = nykyinenPokemon.sprites.back_default;
+
+            if (takakuva) {
+
+                document.getElementById("pokeImage").src = takakuva;
+
+            } else {
+
+                document.getElementById("pokeMessage").textContent =
+                    "Tästä Pokémonista ei löytynyt takakuvaa.";
+
+            }
+
+
+            // Lasketaan pituus ja paino oikeisiin yksiköihin
+            const pituus = nykyinenPokemon.height / 10;
+            const paino = nykyinenPokemon.weight / 10;
+
+
+            // Keksitty luonteenpiirre Pokémonin tyypin perusteella
+            const tyyppi = nykyinenPokemon.types[0].type.name;
+
+            let luonne = "Utelias ja ystävällinen";
+
+            if (tyyppi === "fire") {
+                luonne = "Rohkea ja tulinen";
+            } else if (tyyppi === "water") {
+                luonne = "Rauhallinen ja sopeutuvainen";
+            } else if (tyyppi === "electric") {
+                luonne = "Energinen ja vauhdikas";
+            } else if (tyyppi === "grass") {
+                luonne = "Rauhallinen ja luonnonläheinen";
+            } else if (tyyppi === "ghost") {
+                luonne = "Salaperäinen ja hiljainen";
+            } else if (tyyppi === "fighting") {
+                luonne = "Kilpailuhenkinen ja sisukas";
+            }
+
+
+            // Näytetään Pokémonin kolme ominaisuutta
+            document.getElementById("pokeDetails").innerHTML = `
+
+                <div class="card p-3 mt-3">
+
+                    <h4>Pokémonin ominaisuudet</h4>
+
+                    <p><strong>Pituus:</strong> ${pituus} m</p>
+
+                    <p><strong>Paino:</strong> ${paino} kg</p>
+
+                    <p><strong>Luonne:</strong> ${luonne}</p>
+
+                </div>
+
+            `;
 
         }
 
@@ -261,5 +315,4 @@
     </script>
 
 </body>
-
 </html>
