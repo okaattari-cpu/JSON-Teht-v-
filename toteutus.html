@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Toteutus - Digitekniikat</title>
+
+    <!-- Oma CSS-tiedosto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigaatio -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                JSON-sivusto
+            </a>
+
+            <!-- Mobiilinavigaation painike -->
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Avaa navigaatio">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigaatiolinkit -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Etusivu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#opintojakso">Opintojakso</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="toteutus.html">Toteutus</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- Toteutuksen tiedot haetaan JSON-tiedostosta -->
+    <main id="toteutusalue">
+
+        <div class="container text-center py-5">
+            <p>Ladataan toteutuksen tietoja...</p>
+        </div>
+
+    </main>
+
+
+    <!-- Sivun alatunniste -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">Digitekniikat | Toteutuksen tiedot</p>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- JSON-datan hakeminen -->
+    <script>
+
+        // Haetaan tiedot data.json-tiedostosta
+        fetch('data.json')
+
+            .then(response => {
+
+                // Tarkistetaan onnistuiko JSON-haku
+                if (!response.ok) {
+                    throw new Error("JSON-tiedoston lataaminen epäonnistui.");
+                }
+
+                return response.json();
+            })
+
+            .then(data => {
+
+                // Haetaan toteutuksen tiedot JSON-datasta
+                const toteutus = data.toteutus;
+
+                // Haetaan HTML-elementti
+                const toteutusalue = document.getElementById("toteutusalue");
+
+                // Rakennetaan sivun sisältö JSON-datan perusteella
+                toteutusalue.innerHTML = `
+
+                    <!-- Sivun otsikko -->
+                    <section class="hero">
+
+                        <div class="container">
+
+                            <h1>Toteutuksen tiedot</h1>
+
+                            <p>Digitekniikat-opintojakson toteutus</p>
+
+                            <img src="${toteutus.kuva}"
+                                 alt="Digitekniikoihin liittyvä kuva">
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Toteutuksen perustiedot -->
+                    <section>
+
+                        <div class="container">
+
+                            <h2>Perustiedot</h2>
+
+                            <div class="card shadow-sm">
+
+                                <div class="card-body">
+
+                                    <h3 class="card-title">
+                                        ${toteutus.nimi}
+                                    </h3>
+
+                                    <p>
+                                        <strong>Osallistujien määrä:</strong>
+                                        ${toteutus.osallistujien_maara} henkilöä
+                                    </p>
+
+                                    <p>
+                                        <strong>Alkamisaika:</strong>
+                                        ${toteutus.alkamisaika}
+                                    </p>
+
+                                    <p>
+                                        <strong>Loppumisaika:</strong>
+                                        ${toteutus.loppumisaika}
+                                    </p>
+
+                                    <p class="mb-0">
+                                        <strong>Toteutuksen kesto:</strong>
+                                        ${toteutus.kesto_viikkoina} viikkoa
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Osallistujat -->
+                    <section class="bg-white">
+
+                        <div class="container">
+
+                            <h2>Osallistujat</h2>
+
+                            <ul class="list-group">
+
+                                ${toteutus.osallistujat.map((nimi, index) => `
+                                    <li class="list-group-item">
+                                        ${index + 1}. ${nimi}
+                                    </li>
+                                `).join('')}
+
+                            </ul>
+
+                        </div>
+
+                    </section>
+
+                `;
+
+            })
+
+            .catch(error => {
+
+                // Näytetään virheilmoitus ongelmatilanteessa
+                document.getElementById("toteutusalue").innerHTML = `
+
+                    <div class="container py-5">
+
+                        <div class="alert alert-danger">
+                            Toteutuksen tietojen lataaminen epäonnistui.
+                            Tarkista data.json-tiedoston sisältö.
+                        </div>
+
+                    </div>
+
+                `;
+
+                console.error(error);
+
+            });
+
+    </script>
+
+</body>
+</html>
