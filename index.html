@@ -15,56 +15,59 @@
 <body>
 
     <!-- Navigaatio -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
+    <nav class="navbar">
 
-            <a class="navbar-brand" href="#esittely">
+        <div class="nav-container">
+
+            <a class="navbar-brand" href="index.html">
                 JSON-sivusto
             </a>
 
-            <!-- Mobiilinavigaation avauspainike -->
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav"
-                aria-controls="navbarNav"
-                aria-expanded="false"
-                aria-label="Avaa navigaatio">
+            <!-- Mobiilinavigaation painike -->
+            <button class="nav-toggle" id="navToggle"
+                type="button" aria-label="Avaa navigaatio"
+                aria-expanded="false" aria-controls="navLinks">
 
-                <span class="navbar-toggler-icon"></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
             </button>
 
             <!-- Navigaatiolinkit -->
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="nav-links" id="navLinks">
 
-                <ul class="navbar-nav ms-auto">
+                <li>
+                    <a href="#esittely">Etusivu</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#esittely">Etusivu</a>
-                    </li>
+                <li>
+                    <a href="#opintojakso">Opintojakso</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#opintojakso">Opintojakso</a>
-                    </li>
+                <li>
+                    <a href="#sisalto">Sisältö</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#sisalto">Sisältö</a>
-                    </li>
+                <li>
+                    <a href="#tekniikat">Tekniikat</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tekniikat">Tekniikat</a>
-                    </li>
+                <li>
+                    <a href="toteutus.html">Toteutus</a>
+                </li>
 
-                </ul>
-            </div>
+            </ul>
 
         </div>
+
     </nav>
 
 
     <!-- JSON-datan sisältö -->
     <main id="sisaltoalue">
 
-        <div class="container text-center py-5">
+        <div class="loading">
             <p>Ladataan sivuston tietoja...</p>
         </div>
 
@@ -73,20 +76,47 @@
 
     <!-- Sivun alatunniste -->
     <footer>
-        <div class="container">
-            <p class="mb-0">Digitekniikat | JSON-datan käsittelyä</p>
-        </div>
+
+        <p>Digitekniikat | JSON-datan käsittelyä</p>
+
     </footer>
 
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    <!-- JSON-datan hakeminen ja käsittely -->
+    <!-- JavaScript: navigaatio -->
     <script>
 
-        // Haetaan JSON-tiedosto GitHub Pagesista
+        // Haetaan navigaation painike ja linkkilista
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        // Avataan ja suljetaan mobiilinavigaatio
+        navToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            navToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // Suljetaan navigaatio linkkiä painettaessa
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+                navToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- JavaScript: JSON-datan hakeminen -->
+    <script>
+
+        // Haetaan JSON-tiedosto
         fetch('data.json')
 
             .then(response => {
@@ -97,14 +127,15 @@
                 }
 
                 return response.json();
+
             })
 
             .then(data => {
 
-                // Haetaan HTML-elementti, johon sisältö lisätään
+                // Haetaan HTML-elementti
                 const sisaltoalue = document.getElementById("sisaltoalue");
 
-                // Luodaan sivun sisältö JSON-datan perusteella
+                // Rakennetaan sivun sisältö JSON-datan perusteella
                 sisaltoalue.innerHTML = `
 
                     <!-- Etusivu ja esittely -->
@@ -116,7 +147,8 @@
 
                             <p>${data.kuvaus}</p>
 
-                            <img src="${data.kuva}" alt="Digitekniikat-opintojakson kuva">
+                            <img src="${data.kuva}"
+                                 alt="Digitekniikat-opintojakson kuva">
 
                         </div>
 
@@ -130,25 +162,19 @@
 
                             <h2>Opintojakson tiedot</h2>
 
-                            <div class="card shadow-sm">
+                            <div class="card">
 
-                                <div class="card-body">
+                                <h3>${data.opintojakso.nimi}</h3>
 
-                                    <h3 class="card-title">
-                                        ${data.opintojakso.nimi}
-                                    </h3>
+                                <p>
+                                    <strong>Tunnus:</strong>
+                                    ${data.opintojakso.tunnus}
+                                </p>
 
-                                    <p>
-                                        <strong>Tunnus:</strong>
-                                        ${data.opintojakso.tunnus}
-                                    </p>
-
-                                    <p class="mb-0">
-                                        <strong>Opintopisteet:</strong>
-                                        ${data.opintojakso.opintopisteet} op
-                                    </p>
-
-                                </div>
+                                <p>
+                                    <strong>Opintopisteet:</strong>
+                                    ${data.opintojakso.opintopisteet} op
+                                </p>
 
                             </div>
 
@@ -158,18 +184,16 @@
 
 
                     <!-- Opintojakson sisältö -->
-                    <section id="sisalto" class="bg-white">
+                    <section class="section-light" id="sisalto">
 
                         <div class="container">
 
                             <h2>Opintojakson sisältö</h2>
 
-                            <ul class="list-group">
+                            <ul class="content-list">
 
                                 ${data.opintojakso.sisalto.map(asia => `
-                                    <li class="list-group-item">
-                                        ${asia}
-                                    </li>
+                                    <li>${asia}</li>
                                 `).join('')}
 
                             </ul>
@@ -179,39 +203,29 @@
                     </section>
 
 
-                    <!-- Opintojaksolla käsiteltävät tekniikat -->
+                    <!-- Käsiteltävät tekniikat -->
                     <section id="tekniikat">
 
                         <div class="container">
 
                             <h2>Käsiteltävät tekniikat</h2>
 
-                            <div class="row g-4">
+                            <div class="card-grid">
 
                                 ${data.tekniikat.map(tekniikka => `
 
-                                    <div class="col-12 col-sm-6 col-lg-3">
+                                    <div class="card technique-card">
 
-                                        <div class="card shadow-sm">
+                                        <h3>${tekniikka.aihe}</h3>
 
-                                            <div class="card-body">
+                                        <a href="${tekniikka.linkki}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="button">
 
-                                                <h5 class="card-title">
-                                                    ${tekniikka.aihe}
-                                                </h5>
+                                            Tutustu
 
-                                                <a href="${tekniikka.linkki}"
-                                                   target="_blank"
-                                                   rel="noopener noreferrer"
-                                                   class="btn btn-primary">
-
-                                                    Tutustu
-
-                                                </a>
-
-                                            </div>
-
-                                        </div>
+                                        </a>
 
                                     </div>
 
@@ -229,15 +243,17 @@
 
             .catch(error => {
 
-                // Näytetään virheilmoitus, jos JSON-haku epäonnistuu
+                // Näytetään virheilmoitus ongelmatilanteessa
                 document.getElementById("sisaltoalue").innerHTML = `
 
-                    <div class="container py-5">
+                    <div class="container error-message">
 
-                        <div class="alert alert-danger">
-                            Sivuston tietojen lataaminen epäonnistui.
-                            Tarkista, että data.json löytyy repositoriosta.
-                        </div>
+                        <h2>Tietojen lataaminen epäonnistui</h2>
+
+                        <p>
+                            Tarkista, että data.json löytyy samasta kansiosta
+                            index.html-tiedoston kanssa.
+                        </p>
 
                     </div>
 

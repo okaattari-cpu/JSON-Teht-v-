@@ -1,9 +1,18 @@
 
 /* =====================================
-   JSON-DATAN KÄSITTELYÄ - TYYLIT
+   JSON-DATAN KÄSITTELYÄ - YLEISET TYYLIT
 ===================================== */
 
 /* Yleiset asetukset */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: #f3f5f8;
@@ -12,33 +21,93 @@ body {
     line-height: 1.6;
 }
 
-/* Navigaatio */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   NAVIGAATIO
+===================================== */
+
 .navbar {
     background-color: #17243a;
     padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .navbar-brand {
+    color: white;
     font-size: 1.4rem;
     font-weight: bold;
-    color: #ffffff;
+    text-decoration: none;
 }
 
 .navbar-brand:hover {
     color: #8fc5ff;
 }
 
-.nav-link {
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
     color: #e4eaf2;
-    margin-left: 12px;
+    text-decoration: none;
     transition: color 0.2s ease;
 }
 
-.nav-link:hover {
+.nav-links a:hover {
     color: #65aaff;
 }
 
-/* Pääotsikkoalue */
+
+/* Mobiilinavigaation painike */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+}
+
+
+/* =====================================
+   PÄÄOTSIKKOALUE
+===================================== */
+
 .hero {
     background: linear-gradient(135deg, #1d3557, #2875b9);
     color: white;
@@ -58,16 +127,22 @@ body {
 }
 
 .hero img {
-    max-width: 100%;
-    width: 650px;
+    width: 100%;
+    max-width: 650px;
     max-height: 320px;
     object-fit: cover;
+
     border-radius: 12px;
     margin-top: 25px;
+
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* Sisältöosiot */
+
+/* =====================================
+   SISÄLTÖOSIOT
+===================================== */
+
 section {
     padding: 50px 0;
 }
@@ -78,11 +153,21 @@ section h2 {
     margin-bottom: 25px;
 }
 
-/* Opintojakson kortti */
-.card {
-    border: none;
-    border-radius: 12px;
+.section-light {
     background-color: #ffffff;
+}
+
+
+/* =====================================
+   KORTIT
+===================================== */
+
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -91,35 +176,109 @@ section h2 {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.card-body {
-    padding: 25px;
-}
-
-.card-title {
+.card h3 {
     color: #1d3557;
-    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
 }
 
-/* Sisältölista */
-.list-group-item {
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Tekniikoiden korttiruudukko */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.technique-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.technique-card h3 {
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   SISÄLTÖLISTAT
+===================================== */
+
+.content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.content-list li {
+    background-color: #ffffff;
     padding: 15px 20px;
-    border-color: #e3e8ef;
+    border: 1px solid #e3e8ef;
+    border-bottom: none;
 }
 
-/* Tekniikoiden painikkeet */
-.btn-primary {
+.content-list li:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.content-list li:last-child {
+    border-bottom: 1px solid #e3e8ef;
+    border-radius: 0 0 8px 8px;
+}
+
+
+/* =====================================
+   PAINIKKEET
+===================================== */
+
+.button {
+    display: inline-block;
+
     background-color: #2875b9;
-    border-color: #2875b9;
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    padding: 9px 20px;
     border-radius: 7px;
-    padding: 8px 18px;
+
+    transition: background-color 0.2s ease;
 }
 
-.btn-primary:hover {
+.button:hover {
     background-color: #1d568c;
-    border-color: #1d568c;
 }
 
-/* Footer */
+
+/* =====================================
+   LATAUS JA VIRHEILMOITUKSET
+===================================== */
+
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.error-message {
+    background-color: #ffffff;
+    border-left: 5px solid #dc3545;
+    padding: 25px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
 footer {
     background-color: #17243a;
     color: #dce5f0;
@@ -128,9 +287,64 @@ footer {
     margin-top: 30px;
 }
 
-/* Mobiilinäkymä */
-@media (max-width: 768px) {
+footer p {
+    margin: 0;
+}
 
+
+/* =====================================
+   TABLETTI
+===================================== */
+
+@media (max-width: 900px) {
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================
+   MOBIILI
+===================================== */
+
+@media (max-width: 650px) {
+
+    /* Navigaatio */
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+
+        width: 100%;
+        padding-top: 15px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 10px 0;
+    }
+
+
+    /* Otsikkoalue */
     .hero {
         padding: 45px 15px;
     }
@@ -139,12 +353,22 @@ footer {
         font-size: 1.9rem;
     }
 
+    .hero p {
+        font-size: 1rem;
+    }
+
+
+    /* Sisältö */
     section {
         padding: 35px 0;
     }
 
-    .nav-link {
-        margin-left: 0;
-        padding: 8px 0;
+    .card-grid {
+        grid-template-columns: 1fr;
     }
+
+    .container {
+        width: 92%;
+    }
+
 }

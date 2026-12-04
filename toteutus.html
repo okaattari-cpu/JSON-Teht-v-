@@ -15,52 +15,51 @@
 <body>
 
     <!-- Navigaatio -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
+    <nav class="navbar">
+
+        <div class="nav-container">
 
             <a class="navbar-brand" href="index.html">
                 JSON-sivusto
             </a>
 
             <!-- Mobiilinavigaation painike -->
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav"
-                aria-controls="navbarNav"
-                aria-expanded="false"
-                aria-label="Avaa navigaatio">
+            <button class="nav-toggle" id="navToggle"
+                type="button" aria-label="Avaa navigaatio"
+                aria-expanded="false" aria-controls="navLinks">
 
-                <span class="navbar-toggler-icon"></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
             </button>
 
             <!-- Navigaatiolinkit -->
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="nav-links" id="navLinks">
 
-                <ul class="navbar-nav ms-auto">
+                <li>
+                    <a href="index.html">Etusivu</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Etusivu</a>
-                    </li>
+                <li>
+                    <a href="index.html#opintojakso">Opintojakso</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#opintojakso">Opintojakso</a>
-                    </li>
+                <li>
+                    <a href="toteutus.html">Toteutus</a>
+                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link active" href="toteutus.html">Toteutus</a>
-                    </li>
-
-                </ul>
-            </div>
+            </ul>
 
         </div>
+
     </nav>
 
 
-    <!-- Toteutuksen tiedot haetaan JSON-tiedostosta -->
+    <!-- Toteutuksen tiedot -->
     <main id="toteutusalue">
 
-        <div class="container text-center py-5">
+        <div class="loading">
             <p>Ladataan toteutuksen tietoja...</p>
         </div>
 
@@ -69,20 +68,47 @@
 
     <!-- Sivun alatunniste -->
     <footer>
-        <div class="container">
-            <p class="mb-0">Digitekniikat | Toteutuksen tiedot</p>
-        </div>
+
+        <p>Digitekniikat | Toteutuksen tiedot</p>
+
     </footer>
 
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    <!-- JSON-datan hakeminen -->
+    <!-- JavaScript: navigaatio -->
     <script>
 
-        // Haetaan tiedot data.json-tiedostosta
+        // Haetaan navigaation painike ja linkkilista
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        // Avataan ja suljetaan mobiilinavigaatio
+        navToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            navToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        // Suljetaan navigaatio linkkiä painettaessa
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+                navToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- JavaScript: JSON-datan hakeminen -->
+    <script>
+
+        // Haetaan JSON-tiedosto
         fetch('data.json')
 
             .then(response => {
@@ -93,6 +119,7 @@
                 }
 
                 return response.json();
+
             })
 
             .then(data => {
@@ -106,7 +133,7 @@
                 // Rakennetaan sivun sisältö JSON-datan perusteella
                 toteutusalue.innerHTML = `
 
-                    <!-- Sivun otsikko -->
+                    <!-- Sivun otsikko ja kuva -->
                     <section class="hero">
 
                         <div class="container">
@@ -130,35 +157,29 @@
 
                             <h2>Perustiedot</h2>
 
-                            <div class="card shadow-sm">
+                            <div class="card">
 
-                                <div class="card-body">
+                                <h3>${toteutus.nimi}</h3>
 
-                                    <h3 class="card-title">
-                                        ${toteutus.nimi}
-                                    </h3>
+                                <p>
+                                    <strong>Osallistujien määrä:</strong>
+                                    ${toteutus.osallistujien_maara} henkilöä
+                                </p>
 
-                                    <p>
-                                        <strong>Osallistujien määrä:</strong>
-                                        ${toteutus.osallistujien_maara} henkilöä
-                                    </p>
+                                <p>
+                                    <strong>Alkamisaika:</strong>
+                                    ${toteutus.alkamisaika}
+                                </p>
 
-                                    <p>
-                                        <strong>Alkamisaika:</strong>
-                                        ${toteutus.alkamisaika}
-                                    </p>
+                                <p>
+                                    <strong>Loppumisaika:</strong>
+                                    ${toteutus.loppumisaika}
+                                </p>
 
-                                    <p>
-                                        <strong>Loppumisaika:</strong>
-                                        ${toteutus.loppumisaika}
-                                    </p>
-
-                                    <p class="mb-0">
-                                        <strong>Toteutuksen kesto:</strong>
-                                        ${toteutus.kesto_viikkoina} viikkoa
-                                    </p>
-
-                                </div>
+                                <p>
+                                    <strong>Toteutuksen kesto:</strong>
+                                    ${toteutus.kesto_viikkoina} viikkoa
+                                </p>
 
                             </div>
 
@@ -168,17 +189,18 @@
 
 
                     <!-- Osallistujat -->
-                    <section class="bg-white">
+                    <section class="section-light">
 
                         <div class="container">
 
                             <h2>Osallistujat</h2>
 
-                            <ul class="list-group">
+                            <ul class="content-list">
 
                                 ${toteutus.osallistujat.map((nimi, index) => `
-                                    <li class="list-group-item">
-                                        ${index + 1}. ${nimi}
+                                    <li>
+                                        <strong>${index + 1}.</strong>
+                                        ${nimi}
                                     </li>
                                 `).join('')}
 
@@ -194,15 +216,17 @@
 
             .catch(error => {
 
-                // Näytetään virheilmoitus ongelmatilanteessa
+                // Näytetään virheilmoitus, jos JSON-haku epäonnistuu
                 document.getElementById("toteutusalue").innerHTML = `
 
-                    <div class="container py-5">
+                    <div class="container error-message">
 
-                        <div class="alert alert-danger">
-                            Toteutuksen tietojen lataaminen epäonnistui.
-                            Tarkista data.json-tiedoston sisältö.
-                        </div>
+                        <h2>Tietojen lataaminen epäonnistui</h2>
+
+                        <p>
+                            Tarkista, että data.json löytyy samasta kansiosta
+                            toteutus.html-tiedoston kanssa.
+                        </p>
 
                     </div>
 
