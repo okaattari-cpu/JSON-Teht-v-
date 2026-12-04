@@ -1,0 +1,160 @@
+
+/* =====================================
+   POKEMON-HAKU - TYYLIT
+===================================== */
+
+/* Yleiset asetukset */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f5f8;
+    color: #252b35;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Navigaatio */
+.navbar {
+    background-color: #17243a !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+
+/* Sivun pääsisältö */
+.poke-container {
+    flex: 1;
+    max-width: 750px;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+
+/* Otsikko */
+.poke-container h1 {
+    color: #1d3557;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.poke-container .lead {
+    color: #657184;
+}
+
+
+/* Hakukenttä */
+.search-section {
+    margin: 30px 0;
+}
+
+.form-control {
+    padding: 12px;
+}
+
+.btn-primary {
+    background-color: #2875b9;
+    border-color: #2875b9;
+}
+
+.btn-primary:hover {
+    background-color: #1d568c;
+    border-color: #1d568c;
+}
+
+
+/* Pokemon-kortti */
+.poke-card {
+    border: none;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.poke-card:hover {
+    transform: translateY(-4px);
+}
+
+.poke-card h2 {
+    color: #1d3557;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+
+/* Pokemonin kuva */
+.poke-image {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    object-fit: contain;
+}
+
+
+/* Pokemonin tyypit */
+.poke-type {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    margin: 5px;
+    text-transform: capitalize;
+}
+
+
+/* Lataus- ja virheilmoitukset */
+#pokeMessage {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+
+/* Footer */
+footer {
+    background-color: #17243a;
+    color: #dce5f0;
+    padding: 22px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* Mobiilinäkymä */
+@media (max-width: 576px) {
+
+    .poke-container {
+        padding-top: 35px;
+    }
+
+    .poke-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .poke-image {
+        height: 230px;
+    }
+
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group .form-control {
+        width: 100%;
+        border-radius: 5px !important;
+    }
+
+    .input-group .btn {
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 5px !important;
+    }
+
+}
